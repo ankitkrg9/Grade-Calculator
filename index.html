@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+      margin-top: 100px;
+    }
+
+    a:hover {
+  text-decoration: underline;
+  color: #22c55e;
+}
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 200px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Grade Calculator</h1>
+  <h2>
+  <a href="https://www.instagram.com/ankit_krg9/" target="_blank" style="color: #38bdf8; text-decoration: none;">
+    @ankit_krg9
+  </a>
+</h2>
+
+  <input type="number" id="marks" placeholder="Enter marks (0-100)">
+  <br><br>
+  <button onclick="calculateGrade()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateGrade() {
+      let marks = parseInt(document.getElementById("marks").value);
+      let grade = "";
+
+      if (marks >= 91 && marks <= 100) grade = "A+";
+      else if (marks >= 81) grade = "A";
+      else if (marks >= 71) grade = "B+";
+      else if (marks >= 61) grade = "B";
+      else if (marks >= 51) grade = "C+";
+      else if (marks >= 41) grade = "C";
+      else if (marks >= 33) grade = "D";
+      else if (marks >= 21) grade = "E";
+      else if (marks >= 0) grade = "F";
+      else grade = "Invalid input";
+
+      document.getElementById("result").innerText = "Grade: " + grade;
+    }
+  </script>
+
+</body>
+</html>
